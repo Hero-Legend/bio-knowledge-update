@@ -1,0 +1,66 @@
+experiment:
+  name: ddi2013_encoder_baseline_v1
+  seed: 42
+  output_dir: outputs/ddi2013_encoder_baseline_v1
+
+task:
+  primary_dataset: ddi2013
+  auxiliary_datasets: []
+  predict_relation: true
+  predict_evidence: true
+  predict_novelty: false
+
+model:
+  type: encoder_baseline
+  encoder_name: microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext
+  hidden_size: 768
+  local_files_only: false
+  allow_simple_fallback: true
+  max_sentences: 8
+  max_tokens_per_sentence: 96
+  max_document_tokens: 256
+  relation_labels:
+    - none
+    - advise
+    - effect
+    - int
+    - mechanism
+  novelty_labels: []
+  use_knowledge: false
+
+knowledge:
+  enabled: false
+  mode: retrieval_features
+  max_evidence_sentences: 1
+  max_knowledge_items: 0
+  evidence_threshold: 0.5
+
+llm_baselines:
+  enabled: false
+  run_zero_shot: false
+  run_few_shot: false
+  run_with_gold_evidence: false
+  provider: mock
+  model_name: biomedical-llm-placeholder
+
+training:
+  batch_size: 16
+  learning_rate: 2.0e-5
+  num_epochs: 8
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 1
+  early_stopping_patience: 2
+  monitor_metric: relation_f1
+  monitor_mode: max
+  relation_loss_weighting: balanced
+  relation_loss_weight: 1.0
+  evidence_loss_weight: 0.0
+  novelty_loss_weight: 0.0
+
+evaluation:
+  metrics:
+    - relation_f1
+    - evidence_f1
+    - joint_relation_evidence
+  export_predictions: true

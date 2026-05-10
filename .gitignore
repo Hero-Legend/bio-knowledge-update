@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Environments and local settings
+.venv/
+venv/
+env/
+.codex-smoke-deps/
+.env
+.env.*
+!.env.example
+
+# Data and experiment artifacts
+data/
+data_raw/
+outputs/
+runs/
+results/
+checkpoints/
+/models/
+wandb/
+mlruns/
+
+# Large model and serialized artifacts
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.pkl
+*.joblib
+
+# Manuscripts and private notes
+paper/
+papers/
+manuscript/
+*.docx
+*.pdf
+recovered_thread_*.md
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp_*
+*.tar.gz
+*.zip

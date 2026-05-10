@@ -1,0 +1,67 @@
+experiment:
+  name: biored_prior_concat_toy
+  seed: 42
+  output_dir: outputs/biored_prior_concat_toy
+
+task:
+  primary_dataset: biored
+  auxiliary_datasets: []
+  predict_relation: true
+  predict_evidence: true
+  predict_novelty: true
+
+model:
+  type: prior_concat_evidence
+  encoder_name: local-hash-encoder
+  hidden_size: 64
+  local_files_only: false
+  allow_simple_fallback: true
+  max_sentences: 8
+  max_tokens_per_sentence: 64
+  max_document_tokens: 256
+  max_prior_snippets: 3
+  max_prior_tokens: 64
+  relation_labels:
+    - Association
+  novelty_labels:
+    - background
+    - novel
+  use_knowledge: false
+  utility_top_k: 3
+  utility_reranker_hidden_size: 32
+
+knowledge:
+  enabled: false
+  mode: retrieval_features
+  max_evidence_sentences: 2
+  max_knowledge_items: 0
+  evidence_threshold: 0.45
+
+llm_baselines:
+  enabled: false
+
+training:
+  batch_size: 2
+  learning_rate: 1.0e-3
+  num_epochs: 2
+  weight_decay: 0.0
+  warmup_ratio: 0.0
+  gradient_accumulation_steps: 1
+  early_stopping_patience: 2
+  monitor_metric: joint_full
+  monitor_mode: max
+  relation_loss_weighting: none
+  relation_loss_weight: 1.0
+  evidence_loss_weight: 1.0
+  novelty_loss_weight: 0.5
+  consistency_loss_weight: 0.5
+
+evaluation:
+  metrics:
+    - relation_f1
+    - evidence_f1
+    - novelty_macro_f1
+    - joint_full
+    - consistency_macro_f1
+  export_predictions: true
+  utility_evaluation_enabled: false
